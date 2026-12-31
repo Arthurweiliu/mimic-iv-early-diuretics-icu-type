@@ -1,0 +1,81 @@
+=== BASE ===
+D n=11354 deaths=2095 D2 n=11282
+Model 3: OR 0.682 (0.613-0.759) p=1.778e-12
+
+=== 1. Extended baseline model ===
+ext subset (no lactate) n=11345 deaths=2093
+base Model3 on ext subset: OR 0.682 (0.613-0.759) p=1.775e-12
+Ext-A (no lactate): n=11345 OR 0.991 (0.878-1.118) p=0.8793
+Ext-B (+ lactate): n=9613 OR 0.966 (0.846-1.102) p=0.6069
+ExtB base-only on same n: 
+  OR 0.648 (0.577-0.727) p=1.599e-13
+
+=== 2. Late (>48h) diuretic initiation among unexposed ===
+unexposed n=5686; late initiators (48h-ICU out) n=2213 (38.9%)
+among unexposed by FB stratum: 
+       |        0    1 |   0  428   98 |   1 2964 2107
+sensitivity excluding late initiators: n=9160 OR 0.619 (0.548-0.699) p=1.058e-14
+interaction model excl late: n=9089 int OR 1.255 (0.894-1.761) p=0.19
+  FB=0: OR 0.529 (0.384-0.729) p=9.855e-05
+  FB=1: OR 0.625 (0.546-0.716) p=1.028e-11
+
+=== 3. Temporally ordered S2 detail ===
+S2 n=7511 deaths=1524 diu_pre==1 n=3794 diu_pre==0 but missing cov/FB n=119
+FB=0 new=0 n=693 deaths=166
+FB=0 new=1 n=129 deaths=20
+FB=1 new=0 n=4883 deaths=1102
+FB=1 new=1 n=1806 deaths=236
+S2 interaction: OR 1.289 (0.739-2.250) p=0.3712
+S2 main: OR 0.656 (0.561-0.766) p=9.599e-08
+  FB0-24=0: OR 0.597 (0.347-1.027) p=0.06232
+  FB0-24=1: OR 0.674 (0.573-0.794) p=2.156e-06
+S2 included n=7511; age 64.7; male 58%; SOFA 7.0; APSIII 55.3; Charlson 5.1; death 1524 (20.3%)
+S2 excluded n=3913; age 68.4; male 60%; SOFA 6.9; APSIII 50.2; Charlson 5.5; death 582 (14.9%)
+
+=== 4. CRRT detail ===
+UF>0 n=593 (5.2%)
+UF>0 by exposure: unexposed 389/5686 exposed 204/5738
+reclassified positive->negative with UF: 117 / 9702 positives (1.03%)
+interaction in UF==0 (D2): 
+ n=10706 OR 1.324 (0.948-1.850) p=0.09935
+interaction in UF>0 (D2): 
+ n=573 
+ OR 1.856 (0.792-4.349) p=0.1547
+
+=== 5. Continuous fluid balance (restricted cubic spline, df=3) ===
+LRT p (interaction, spline) = 0.0646
+  FB= -20 mL/kg: OR 0.614 (0.520-0.723)
+  FB=   0 mL/kg: OR 0.624 (0.542-0.718)
+  FB=  20 mL/kg: OR 0.634 (0.561-0.718)
+  FB=  50 mL/kg: OR 0.651 (0.581-0.730)
+  FB= 100 mL/kg: OR 0.693 (0.603-0.796)
+
+=== 6. Standardized risks and additive interaction ===
+R(0,0)=0.2684 R(1,0)=0.1681 R(0,1)=0.2015 R(1,1)=0.1556
+RD_neg=-0.1003 RD_pos=-0.0459; RR_neg=0.626 RR_pos=0.751; RERI=0.203 AP=0.350
+bootstrap (B=500) ...
+bootstrap valid=500
+RD_neg CI -0.1451 to -0.0556
+RD_pos CI -0.0589 to -0.0303
+RR_neg CI 0.519 to 0.761
+RR_pos CI 0.647 to 0.882
+RERI CI 0.043 to 0.334
+AP CI 0.065 to 0.644
+
+=== 7. Landmark competing-risk / Cox analyses ===
+landmark time summary (days): 
+deathtime missing among deaths: 4
+Cox cause-specific HR 0.830 (0.759-0.909) p=5.54e-05
+Fine-Gray sHR 0.740 (0.675-0.812) p=2e-10
+Cox interaction HR 1.390 (1.075-1.797) p=0.0119
+
+=== 8. Original-style exposure replication and 2008-2012 period ===
+orig analysis n=11274 deaths=2072 exposure_orig=5841 (51.8%)
+orig-style model: OR 0.760 (0.679-0.852) p=2.266e-06
+orig-style interaction: OR 1.252 (0.916-1.711) p=0.158
+  FB=0: OR 0.696 (0.504-0.959) p=0.02676
+  FB=1: OR 0.798 (0.705-0.904) p=0.0003732
+also original-style main without FB adjustment: OR 0.770 (0.689-0.860) p=3.605e-06
+2008-2012 approx subset n=4175 deaths=698
+  Model3 in 2008-2012: OR 0.553 (0.460-0.666) p=4.075e-10
+  2008-2012 interaction: OR 1.667 (0.933-2.979) p=0.08451

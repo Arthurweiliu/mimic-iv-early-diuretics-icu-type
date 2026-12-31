@@ -1,0 +1,6 @@
+.libPaths(c('F:/openclaw_workspace/R_lib', .libPaths()))
+suppressMessages({library(data.table); library(haven)})
+old <- as.data.table(read_dta('D:/FB&DW/statadw/weight_72_final.dta'))
+lost <- fread('FB_DW_v31/cohort_v31_pre.csv')
+print(old[stay_id == 30391427, .(stay_id, wt0, ct0, wt72, ct72, wt_delta, diff0, diff72, D_time)])
+print(old[stay_id %in% c(30391427,30557027,30608050,30653712), .(stay_id, wt0, ct0, wt72, ct72, D_time)])

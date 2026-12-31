@@ -1,0 +1,10 @@
+.libPaths(c("F:/openclaw_workspace/R_lib", .libPaths()))
+suppressMessages({library(data.table); library(RPostgres)})
+X <- fread("F:/openclaw_workspace/FB_DW_v31/diuretic_v31_cohort_uf.csv")
+mis <- X[is.na(v_norepi), .(stay_id, t0_h, t1_h)]
+print(mis)
+con <- dbConnect(Postgres(), host="127.0.0.1", port=5432, user="postgres", dbname="mimiciv_v3")
+ids <- paste(mis$stay_id, collapse=",")
+v <- as.data.table(dbGetQuery(con, sprintf("select stay_id, starttime, endtime, dopamine, epinephrine, norepinephrine, phenylephrine, vasopressin, dobutamine from mimiciv_derived.vasoactive_agent where stay_id in (%s) order by stay_id, starttime", ids)))
+dbDisconnect(con)
+print(v, nrows=50)

@@ -1,0 +1,9 @@
+analysis,n,OR,lo,hi,p
+Model 1: unadjusted,11354,0.558,0.506,0.615,4.38e-32
+Model 2: demographics + Charlson,11354,0.549,0.497,0.607,1.2e-31
+Model 3: baseline (primary),11354,0.682,0.613,0.759,1.78e-12
+Model 4: + 48-h fluid intake (sensitivity),11354,0.659,0.592,0.733,2.49e-14
+Model 5: + vasopressor type (sensitivity),11354,0.738,0.659,0.825,1.18e-07
+"PSM (matched, conditional)",8956,0.707,0.635,0.789,4.18e-10
+IPTW,11354,0.722,0.653,0.799,2.87e-10
+IPTW + covariates (doubly robust),11354,0.687,0.618,0.765,6.05e-12

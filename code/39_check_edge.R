@@ -1,0 +1,7 @@
+.libPaths(c("F:/openclaw_workspace/R_lib", .libPaths()))
+library(data.table)
+X <- fread("F:/openclaw_workspace/FB_DW_v31/diuretic_v31_cohort_uf.csv")
+cat("min age", min(X$anchor_age, na.rm=TRUE), " max", max(X$anchor_age, na.rm=TRUE), "\n")
+cat("uf<0", sum(X$uf48<0, na.rm=TRUE), " uf==NA", sum(is.na(X$uf48)), " uf>0", sum(X$uf48>0, na.rm=TRUE), "\n")
+cat("diuretic_any", sum(X$diuretic_any), " prescription", sum(X$diuretic), " iv", sum(X$diuretic_iv, na.rm=TRUE), "\n")
+cat("missing weight", sum(is.na(X$weight)), " missing output", sum(is.na(X$output_48)), "\n")

@@ -1,0 +1,5 @@
+.libPaths(c("F:/openclaw_workspace/R_lib", .libPaths()))
+library(data.table)
+X <- fread("FB_DW_v31/cohort_v31_pre.csv")
+print(table(cut(X$D_time, c(0, 60, 66, 70, 74, 78))))
+cat("D>=66:", sum(X$D_time >= 66), " D66-78:", sum(X$D_time >= 66 & X$D_time <= 78), "\n")

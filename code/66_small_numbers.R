@@ -1,0 +1,12 @@
+.libPaths(c("F:/openclaw_workspace/R_lib", .libPaths()))
+suppressMessages(library(data.table))
+X <- readRDS("F:/openclaw_workspace/FB_DW_v31/diuretic_v31_extra_2026-12-18.rds")
+print(table(X$icu_type, X$diuretic_any))
+print(round(100*prop.table(table(X$icu_type, X$diuretic_any), 1), 1))
+print(table(X$icu_type, X$hospital_expire_flag))
+# md abstract word count v1
+md <- paste(readLines("F:/openclaw_workspace/FB_DW_v31/MANUSCRIPT_diuretic_JCM_v1.md", warn=FALSE, encoding="UTF-8"), collapse="\n")
+i <- regexpr("## Abstract", md); j <- regexpr("## 1. Introduction", md)
+abs <- substr(md, i, j-1)
+cat("v1 abstract words:", length(strsplit(gsub("\\s+"," ",abs), " ")[[1]]), "\n")
+cat("v1 main text words:", length(strsplit(gsub("\\s+"," ",substr(md, j, regexpr("## Declarations", md)-1)), " ")[[1]]), "\n")
